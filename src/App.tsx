@@ -111,19 +111,25 @@ export default function App() {
       title: "Lead Engineer Mentor",
       organization: "ASCEND Engineering Program",
       period: "2024 - Present",
-      description: "Led targeted review sessions across 5+ core engineering courses, achieving a 15% improvement in mentee self-assessed proficiency. Directed technical workshops and outreach initiatives, connecting 200+ students to career resources, research, and STEM pathways."
+      description: "Led review sessions across 5+ core engineering courses, achieving a 15% improvement in mentees' self-assessed proficiency. Directed technical workshops and outreach initiatives, connecting 200+ students with career resources, research, and STEM pathways."
     },
     {
-      title: "Teaching Assistant",
+      title: "Pediatric Clinical Shadow",
+      organization: "Healthy Kidz Pediatrics",
+      period: "2023 - 2025",
+      description: "Shadowed pediatric physicians during annual wellness exams, vaccinations, and urgent care visits for patients ages 1-17. Reviewed symptom charts and studied pediatric conditions to better understand clinical reasoning and diagnosis. Gained exposure to medical documentation, insurance coding, and billing practices."
+    },
+    {
+      title: "Fundraising Coordinator",
       organization: "Nrityangan Classical Dance Academy",
-      period: "2021 - 2023",
-      description: "Building websites and applications for local non-profit organizations"
+      period: "2023-Present",
+      description: "Conducted donor outreach and secured contributions through annual charity dance recitals supporting Maiti Nepal and Treehouse Children's Advocacy Center. Contributed to fundraising efforts exceeding $40,000 to support survivors of human trafficking and child abuse. "
     },
     {
       title: "Art Instructor",
-      organization: "Intro to Programming Course",
-      period: "Fall 2024",
-      description: "Helping students learn programming fundamentals and debugging code"
+      organization: "Independent Art Instruction",
+      period: "2024-2025",
+      description: "Taught acrylic painting to students ages 6-16, covering color mixing, blending, brushwork, and shading. Adapted instruction to different ages and skill levels while encouraging students to develop their own styles."
     }
   ];
 
@@ -371,15 +377,17 @@ export default function App() {
             >
               <Card className="p-8 bg-[#05010f]/90 backdrop-blur-lg border border-border/60 shadow-xl">
                 <p className="text-lg text-muted-foreground mb-6">
-                  I almost went into medicine. What actually hooked me was the diagnosing part. The pattern-finding, 
-                  not the prescribing. That's basically what pulled me into software: trying to figure out why something 
-                  works, not just that it does. Outside of computer science, I love to dance, paint, and play pickleball (badly, but happily). Turns out
-                  precision, timing, and creativity show up in weirder places than you'd think!
+                  For most of my life, I thought I would go into medicine. I was particularly interested in diagnosis - 
+                  how two people could present almost identical symptoms and have entirely different things going on.
+                  When I started studying computer science, I realized I enjoyed asking similar questions. I'm often more
+                  interested in understanding why something went wrong than in simply getting it to work.
                 </p>
                 <p className="text-lg text-muted-foreground">
-                  I'm most alive when I'm mid-way through figuring something out. Whether it's a bug, a
-                  brushstroke, or a piece of choreography or sheet music, chasing it until it finally clicks. That's 
-                  what I hope to bring wherever I go.
+                  Outside of CS, I love dancing, making music, painting, and playing pickleball. I tend to get a little
+                  too invested in whatever I'm working on, which means there's a good chance I'll spend hours trying to get 
+                  a painting right or getting a song up to tempo. I don't think I've ever been particularly good at leaving
+                  a question unanswered. Sometimes that's useful, and sometimes it just means I'm still awake at 2 a.m. reading
+                  about something I had no intention of learning that day.
                 </p>
               </Card>
             </motion.div>

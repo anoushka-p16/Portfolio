@@ -21,6 +21,13 @@ import {
   ChevronLeft,
   ChevronRight
 } from "lucide-react";
+import {
+  BookOpen,
+  Utensils,
+  Globe,
+  Dumbbell,
+  Camera
+} from "lucide-react";
 import { useState } from "react";
 import { motion } from "motion/react";
 
@@ -134,12 +141,11 @@ export default function App() {
   ];
 
   const interests = [
-    { icon: "📚", name: "Reading", description: "Mystery and thriller novels are my favorite. I've loved The Silent Patient." },
-    { icon: "☕", name: "Food", description: "Trying new cuisines and fun foods! Check out my beli @anoushka101" },
-    { icon: "🎵", name: "Music", description: "Playing piano and discovering new artists" },
-    { icon: "✈️", name: "Travel", description: "Exploring new cities and cultures. So far I've been to Mexico, Europe, UAE, India, and England." },
-    { icon: "🎨", name: "Pickleball", description: "Heading to the courts with my friends on a nice warm day" },
-    { icon: "🏃‍♀️", name: "Fitness", description: "Working out at the gym, staying active" }
+    { icon: BookOpen, name: "Reading", description: "I'm a big fan of thrillers and plot twists. The Silent Patient is one of my favorites." },
+    { icon: Utensils, name: "Food", description: "A vegetarian on a mission to find good food everywhere I go. You can find my latest on Beli @anoushka101 !" },
+    { icon: Globe, name: "Travel", description: "My favorite thing is experiencing new cultures through their food, little shops, and everyday life. I've had the chance to explore Japan, Mexico, England, India, and the UAE." },
+    { icon: Dumbbell, name: "Fitness", description: "I love staying active, whether its spending time at the gym or playing pickleball on a warm afternoon." },
+    { icon: Camera, name: "Memory Keeping", description: "I have a habit of saving photos and little keepsakes from new experiences. I love putting them together in scrapbooks." }
   ];
 
   const skills = [

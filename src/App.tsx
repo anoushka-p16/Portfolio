@@ -227,7 +227,7 @@ export default function App() {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 lg:py-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-8 items-center">
             <div className="space-y-6">
               <motion.div 
                 className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500/10 backdrop-blur-md rounded-full border border-primary/40"
@@ -334,7 +334,7 @@ export default function App() {
             </div>
             
             <motion.div 
-              className="relative"
+              className="relative w-full max-w-[360px] mx-auto lg:ml-auto lg:mr-0"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.3 }}

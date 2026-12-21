@@ -619,7 +619,7 @@ export default function App() {
                     whileHover={{ scale: 1.3, rotate: 10 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    <InterestIcon className="w-full h-full" />
+                    <InterestIcon className="w-6 h-6" strokeWidth={1.5} />
                   </motion.div>
                   <h3 className="mb-2 text-foreground font-semibold">{interest.name}</h3>
                   <p className="text-sm text-muted-foreground">{interest.description}</p>

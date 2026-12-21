@@ -118,25 +118,38 @@ export default function App() {
       title: "Lead Engineer Mentor",
       organization: "ASCEND Engineering Program",
       period: "2024 - Present",
-      description: "Led review sessions across 5+ core engineering courses, achieving a 15% improvement in mentees' self-assessed proficiency. Directed technical workshops and outreach initiatives, connecting 200+ students with career resources, research, and STEM pathways."
+      description: [
+        "Led review sessions across 5+ core engineering courses, achieving a 15% improvement in mentees' self-assessed proficiency.",
+        "Directed technical workshops and outreach initiatives, connecting 200+ students with career resources, research, and STEM pathways."
+      ]
     },
     {
       title: "Pediatric Clinical Shadow",
       organization: "Healthy Kidz Pediatrics",
       period: "2023 - 2025",
-      description: "Shadowed pediatric physicians during annual wellness exams, vaccinations, and urgent care visits for patients ages 1-17. Reviewed symptom charts and studied pediatric conditions to better understand clinical reasoning and diagnosis. Gained exposure to medical documentation, insurance coding, and billing practices."
+      description: [
+        "Shadowed pediatric physicians during annual wellness exams, vaccinations, and urgent care visits for patients ages 1-17.",
+        "Reviewed symptom charts and studied pediatric conditions to better understand clinical reasoning and diagnosis.",
+        "Gained exposure to medical documentation, insurance coding, and billing practices."
+      ]
     },
     {
       title: "Fundraising Coordinator",
       organization: "Nrityangan Classical Dance Academy",
       period: "2023-Present",
-      description: "Conducted donor outreach and secured contributions through annual charity dance recitals supporting Maiti Nepal and Treehouse Children's Advocacy Center. Contributed to fundraising efforts exceeding $40,000 to support survivors of human trafficking and child abuse. "
+      description: [
+        "Conducted donor outreach and secured contributions through annual charity dance recitals supporting Maiti Nepal and Treehouse Children's Advocacy Center.",
+        "Contributed to fundraising efforts exceeding $40,000 to support survivors of human trafficking and child abuse."
+      ]
     },
     {
       title: "Art Instructor",
       organization: "Independent Art Instruction",
       period: "2024-2025",
-      description: "Taught acrylic painting to students ages 6-16, covering color mixing, blending, brushwork, and shading. Adapted instruction to different ages and skill levels while encouraging students to develop their own styles."
+      description: [
+        "Taught acrylic painting to students ages 6-16, covering color mixing, blending, brushwork, and shading.",
+        "Adapted instruction to different ages and skill levels while encouraging students to develop their own styles."
+      ]
     }
   ];
 
@@ -572,7 +585,11 @@ export default function App() {
                   <h3 className="mb-2 text-foreground font-semibold">{activity.title}</h3>
                   <p className="text-primary mb-2 text-sm font-medium">{activity.organization}</p>
                   <p className="text-xs text-muted-foreground mb-3 uppercase tracking-wide">{activity.period}</p>
-                  <p className="text-sm text-muted-foreground">{activity.description}</p>
+                  <ul className="space-y-2 text-sm text-muted-foreground list-disc list-outside pl-5">
+                    {activity.description.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </Card>
               </motion.div>
             ))}

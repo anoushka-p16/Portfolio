@@ -601,7 +601,10 @@ export default function App() {
             </h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {interests.map((interest, index) => (
+            {interests.map((interest, index) => {
+              const InterestIcon = interest.icon;
+
+              return (
               <motion.div
                 key={interest.name}
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -616,13 +619,14 @@ export default function App() {
                     whileHover={{ scale: 1.3, rotate: 10 }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
-                    {interest.icon}
+                    <InterestIcon className="w-full h-full" />
                   </motion.div>
                   <h3 className="mb-2 text-foreground font-semibold">{interest.name}</h3>
                   <p className="text-sm text-muted-foreground">{interest.description}</p>
                 </Card>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

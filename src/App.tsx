@@ -381,7 +381,7 @@ export default function App() {
             >
               <Sparkles className="w-6 h-6 text-primary" />
             </motion.div>
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               About Me
             </h2>
           </motion.div>
@@ -426,7 +426,7 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <Briefcase className="w-6 h-6 text-primary" />
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               Experience
             </h2>
           </motion.div>
@@ -449,7 +449,7 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <GraduationCap className="w-6 h-6 text-primary" />
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               Education
             </h2>
           </motion.div>
@@ -487,8 +487,8 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <Code2 className="w-6 h-6 text-primary" />
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
-              Featured Projects
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
+              Things I've Been Building
             </h2>
           </motion.div>
           <div className="flex items-center justify-end gap-2 mb-6">
@@ -530,7 +530,7 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <Code2 className="w-6 h-6 text-primary" />
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               Skills
             </h2>
           </motion.div>
@@ -567,7 +567,7 @@ export default function App() {
             transition={{ duration: 0.5 }}
           >
             <GraduationCap className="w-6 h-6 text-primary" />
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               Leadership & Involvement
             </h2>
           </motion.div>
@@ -613,7 +613,7 @@ export default function App() {
             >
               <Heart className="w-6 h-6 text-primary" />
             </motion.div>
-            <h2 className="text-foreground text-xl font-semibold tracking-wide">
+            <h2 className="text-foreground text-2xl font-semibold tracking-wide">
               Beyond CS
             </h2>
           </motion.div>

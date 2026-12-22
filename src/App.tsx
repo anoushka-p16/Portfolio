@@ -391,9 +391,9 @@ export default function App() {
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{experience.summary}</p>
                     </div>
 
-                    <dl className="mt-4 flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-8">
+                    <dl className="mt-4 flex flex-wrap items-stretch gap-3 sm:gap-x-6 sm:gap-y-3">
                       {experience.metrics.map((metric) => (
-                        <div className="min-w-[6.5rem] max-w-[8rem] sm:min-w-[7.25rem] sm:max-w-[9rem]" key={metric.label}>
+                        <div className="flex min-h-[4.5rem] w-[calc(50%-0.375rem)] max-w-36 flex-col justify-center rounded-lg bg-white/[0.055] px-3 py-2 sm:w-36" key={metric.label}>
                           <dt className="font-heading text-2xl font-semibold leading-none text-primary">{metric.value}</dt>
                           <dd className="mt-1.5 text-xs leading-snug text-muted-foreground">{metric.label}</dd>
                         </div>
@@ -402,7 +402,7 @@ export default function App() {
 
                     <ul aria-label={`${experience.company} technologies`} className="mt-3 flex flex-wrap gap-1.5">
                       {experience.technologies.map((technology) => (
-                        <li className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-[11px] leading-5 text-muted-foreground" key={technology}>{technology}</li>
+                        <li className="rounded-full border border-white/[0.1] bg-transparent px-2 py-0.5 text-[11px] leading-5 text-muted-foreground" key={technology}>{technology}</li>
                       ))}
                     </ul>
                   </article>

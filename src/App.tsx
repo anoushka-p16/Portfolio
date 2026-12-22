@@ -82,7 +82,7 @@ export default function App() {
       company: "Software Engineering Intern",
       projectName: "Fault Injection & Dependency Agent",
       location: "New York, NY",
-      period: "Summer 2026",
+      period: "Jun - Aug 2026",
       description: [
         "Architected a scalable chaos-engineering pipeline to simulate AWS Lambda service failures and measure downstream resilience under production-like traffic (10,000+ requests/minute), focused on DNS/EC2 infrastructure management",
         "Automated load generation, fault injection, metric analysis, and reporting, cutting manual validation efforts by 70% and enabling frequent resilience testing",
@@ -94,7 +94,7 @@ export default function App() {
       company: "Software Engineering Intern",
       projectName: "RAG Assistant",
       location: "Herndon, VA",
-      period: "Summer 2024",
+      period: "May - Aug 2025",
       description: [
         "Developed an AI assistant using Retrieval-Augmented Generation (RAG) to deliver context-aware responses across 500+ indexed internal documents",
         "Increased retrieval accuracy by 60% through integrating Azure OpenAI with Cognitive Search",
@@ -104,10 +104,10 @@ export default function App() {
     },
     {
       title: "Machine Learning Research NCSU",
-      company: "NCSU Research Intern",
-      projectName: "BGCs for Cancer Prediction",
+      company: "NCSU Research",
+      projectName: "Anticancer Drug Prediction",
       location: "Raleigh, NC",
-      period: "Oct 2024 - Jul 2025",
+      period: "Oct 2024 - Jan 2026",
       description: [
         "Developed a BLASTP + MCL pipeline to cluster 20,000 protein sequences across 10+ genomic datasets, uncovering patterns in biosynthetic gene clusters (BGCs) for anticancer drug discovery",
         "Automated preprocessing, reducing data prep time by 80% and standardizing features for ML modeling",
@@ -293,7 +293,7 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
               >
-                A passionate CS major with a love for problem-solving, cool technology, and 
+                A passionate software engineer with a love for problem-solving and 
                 building creative solutions that work end to end.
               </motion.p>
               

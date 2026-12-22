@@ -241,7 +241,7 @@ export default function App() {
                 >
                   <Star className="w-4 h-4 text-primary fill-primary" />
                 </motion.div>
-                <span className="text-sm text-primary">Computer Science Student</span>
+                <span className="text-sm text-primary">SOFTWARE ENGINEER</span>
               </motion.div>
               
               <motion.h1

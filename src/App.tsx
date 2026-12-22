@@ -624,34 +624,28 @@ export default function App() {
               Beyond CS
             </h2>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="divide-y divide-border/60 border-y border-border/60">
             {interests.map((interest, index) => {
               const InterestIcon = interest.icon;
 
               return (
-              <motion.div
+              <motion.li
                 key={interest.name}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                className="flex gap-4 py-5"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ scale: 1.05, rotate: 2 }}
+                transition={{ duration: 0.35, delay: index * 0.07 }}
               >
-                <Card className="p-6 hover:shadow-[0_0_30px_rgba(244,114,182,0.45)] transition-all duration-300 bg-[#05010f]/90 backdrop-blur-lg border border-border/60 text-center h-full">
-                  <motion.div 
-                    className="text-4xl mb-3"
-                    whileHover={{ scale: 1.3, rotate: 10 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    <InterestIcon className="w-6 h-6" strokeWidth={1.5} />
-                  </motion.div>
-                  <h3 className="mb-2 text-foreground font-semibold">{interest.name}</h3>
-                  <p className="text-sm text-muted-foreground">{interest.description}</p>
-                </Card>
-              </motion.div>
+                <InterestIcon className="mt-1 h-5 w-5 shrink-0 text-primary" strokeWidth={1.5} />
+                <div className="grid min-w-0 flex-1 gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                  <h3 className="font-semibold text-foreground">{interest.name}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{interest.description}</p>
+                </div>
+              </motion.li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 

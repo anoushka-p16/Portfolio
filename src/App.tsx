@@ -479,18 +479,13 @@ export default function App() {
         <section id="education" aria-labelledby="education-heading" className="section-band section-tint">
           <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="education-heading" icon={GraduationCap}>Education</SectionHeading>
-            <div className="grid gap-5 border-y border-white/10 py-6 md:grid-cols-[minmax(14rem,0.7fr)_1.3fr] md:gap-12">
-              <div>
-                <p className="text-sm font-medium text-primary">North Carolina State University</p>
-                <p className="mt-1 text-sm text-muted-foreground">Raleigh, NC</p>
-              </div>
-              <div>
-                <h3 className="font-heading text-xl font-semibold text-foreground">B.S. in Computer Science</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Aug 2023 - May 2027</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="rounded-sm border border-white/10 px-2.5 py-1 text-xs text-[#d5cbd0]">GPA 3.9 / 4.0</span>
-                  <span className="rounded-sm border border-white/10 px-2.5 py-1 text-xs text-[#d5cbd0]">Dean&apos;s List 2023 - 2026</span>
-                </div>
+            <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-[#211526] via-[#19131f] to-[#201522] p-6 shadow-[0_16px_42px_rgba(7,3,12,0.24)] md:p-8">
+              <p className="text-sm font-medium uppercase tracking-wide text-primary">North Carolina State University • Raleigh, NC</p>
+              <h3 className="mt-4 font-heading text-2xl font-semibold text-foreground md:text-3xl">B.S. in Computer Science</h3>
+              <p className="mt-1 text-base text-muted-foreground">Aug 2023 - May 2027</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <span className="rounded-full border border-primary/30 bg-primary/[0.09] px-3 py-1.5 text-sm text-[#f4d8e6]">GPA 3.9 / 4.0</span>
+                <span className="rounded-full border border-primary/30 bg-primary/[0.09] px-3 py-1.5 text-sm text-[#f4d8e6]">Dean&apos;s List 2023 - 2026</span>
               </div>
             </div>
           </div>

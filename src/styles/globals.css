@@ -242,6 +242,37 @@ section[id] {
   transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
+.project-carousel-track {
+  gap: 1rem;
+}
+
+.project-slide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+}
+
+.project-description {
+  flex: 1 0 auto;
+}
+
+.project-tags {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@media (min-width: 640px) {
+  .project-slide {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-slide {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
 .project-item:hover {
   transform: translateY(-4px);
   border-color: rgba(244, 114, 182, 0.34);

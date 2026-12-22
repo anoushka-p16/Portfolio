@@ -421,14 +421,14 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <div aria-label="Project carousel" aria-roledescription="carousel" className="min-w-0">
-              <div className="-ml-4 overflow-hidden" ref={emblaRef}>
-                <div className="flex touch-pan-y">
+            <div aria-label="Project carousel" aria-roledescription="carousel" className="project-carousel min-w-0">
+              <div className="overflow-hidden" ref={emblaRef}>
+                <div className="project-carousel-track flex touch-pan-y">
                   {projects.map((project, index) => (
                     <article
                       aria-label={`${index + 1} of ${projects.length}`}
                       aria-roledescription="slide"
-                      className="project-item group min-w-0 flex-[0_0_100%] rounded-xl border border-primary/10 bg-[#19131f]/65 p-4 pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333333%]"
+                      className="project-slide project-item group min-w-0 rounded-xl border border-primary/10 bg-[#19131f]/65 p-4"
                       key={project.title}
                       role="group"
                     >
@@ -450,8 +450,8 @@ export default function App() {
                           )}
                         </div>
                       </div>
-                      <p className="mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-                      <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+                      <p className="project-description mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                      <ul aria-label={`${project.title} technologies`} className="project-tags mt-4 flex flex-wrap gap-x-3 gap-y-2">
                         {project.tags.map((tag) => (
                           <li className="rounded-full border border-primary/20 bg-primary/[0.08] px-2.5 py-1 text-xs text-[#f1d8e6]" key={tag}>{tag}</li>
                         ))}

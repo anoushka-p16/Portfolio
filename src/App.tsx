@@ -466,8 +466,9 @@ export default function App() {
           >
             <div className="rounded-3xl border border-border/60 bg-[#05010f]/90 p-8 shadow-xl">
               <p className="text-sm uppercase tracking-[0.3em] text-primary mb-3">North Carolina State University • Raleigh, NC</p>
-              <h3 className="text-3xl font-semibold text-foreground mb-4">B.S. in Computer Science</h3>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <h3 className="text-3xl font-semibold text-foreground mb-1">B.S. in Computer Science</h3>
+              <p className="mb-6 text-base text-muted-foreground">Aug 2023 - May 2027</p>
+              <div className="flex flex-wrap gap-3">
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">GPA 3.9 / 4.0</span>
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">Dean&apos;s List</span>
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">Aug 2023 - May 2027</span>

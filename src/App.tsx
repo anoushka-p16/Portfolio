@@ -256,9 +256,10 @@ export default function App() {
 
   return (
     <div className="site-shell min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111014]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-primary/10 bg-[#100c14]/85 backdrop-blur-xl">
         <nav aria-label="Main navigation" className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-          <a className="font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka, home">
+          <a className="inline-flex items-center gap-2 font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka, home">
+            <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
             anoushka<span className="text-primary">.</span>
           </a>
           <div className="hidden items-center gap-5 lg:flex">
@@ -276,7 +277,7 @@ export default function App() {
           </div>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -284,14 +285,14 @@ export default function App() {
           >
             {mobileMenuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
           </button>
-          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-white/10 bg-[#111014] px-5 py-3 shadow-xl lg:hidden">
+          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-primary/15 bg-[#100c14] px-5 py-3 shadow-xl lg:hidden">
               <div className="grid grid-cols-2 gap-x-5 gap-y-1">
                 {navigation.map((item) => (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
                     aria-current={activeSection === item.id ? "location" : undefined}
-                    className={`rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-white/5 ${activeSection === item.id ? "text-primary" : "text-muted-foreground"}`}
+                    className={`rounded-full px-3 py-2.5 text-sm transition-colors hover:bg-primary/10 ${activeSection === item.id ? "text-primary" : "text-muted-foreground"}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.label}
@@ -306,34 +307,34 @@ export default function App() {
         <section className="hero-section border-b border-white/5">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div className="order-2 max-w-2xl lg:order-1">
-              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/5 px-3.5 py-2 text-xs font-medium text-primary">
-                <Star aria-hidden="true" className="h-3.5 w-3.5 fill-primary/70" />
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary/30 bg-primary/[0.08] px-3.5 py-2 text-xs font-medium text-primary">
+                <Star aria-hidden="true" className="h-3.5 w-3.5 fill-primary/80" />
                 SOFTWARE ENGINEER
               </div>
               <h1 className="font-heading text-5xl font-medium leading-[1.06] text-foreground sm:text-6xl md:text-7xl">
                 Hi! I&apos;m<br />
-                <span className="text-primary">Anoushka</span>
+                <span className="name-gradient">Anoushka</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
                 A passionate software engineer with a love for problem-solving and building creative solutions that work end to end.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-[#24141c] transition-colors hover:bg-[#f5bfd0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="mailto:anoushka.piduru@gmail.com">
+                <a className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-[#241018] shadow-[0_6px_22px_rgba(244,114,182,0.17)] hover:bg-[#fb91c4] hover:shadow-[0_8px_28px_rgba(244,114,182,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="mailto:anoushka.piduru@gmail.com">
                   <Mail aria-hidden="true" className="h-4 w-4" />
                   Get in Touch
                 </a>
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://github.com/anoushka-p16" target="_blank" rel="noopener noreferrer">
+                <a className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/25 bg-white/[0.025] px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-primary/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://github.com/anoushka-p16" target="_blank" rel="noopener noreferrer">
                   <Github aria-hidden="true" className="h-4 w-4" />
                   GitHub
                 </a>
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-white/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://linkedin.com/in/anoushka-piduru" target="_blank" rel="noopener noreferrer">
+                <a className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/25 bg-white/[0.025] px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary/50 hover:bg-primary/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://linkedin.com/in/anoushka-piduru" target="_blank" rel="noopener noreferrer">
                   <Linkedin aria-hidden="true" className="h-4 w-4" />
                   LinkedIn
                 </a>
               </div>
             </div>
             <div className="order-1 mx-auto w-full max-w-[330px] lg:order-2 lg:ml-auto">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#19171b]">
+              <div className="headshot-frame overflow-hidden rounded-[1.4rem] border bg-[#19131f]">
                 <img className="aspect-[4/5] w-full object-cover" src={meImg} alt="Anoushka" fetchPriority="high" />
               </div>
             </div>
@@ -343,16 +344,13 @@ export default function App() {
         <section id="about" aria-labelledby="about-heading" className="section-band">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="about-heading" icon={Sparkles}>About Me</SectionHeading>
-            <div className="grid gap-8 md:grid-cols-[0.55fr_1.45fr] md:gap-16">
-              <div aria-hidden="true" className="hidden border-t border-primary/50 pt-4 text-sm text-muted-foreground md:block">01 / A little about me</div>
-              <div className="max-w-3xl space-y-6 text-lg leading-[1.85] text-muted-foreground">
+            <div className="mx-auto max-w-3xl space-y-6 text-lg leading-[1.85] text-muted-foreground">
                 <p>
                   For most of my life, I thought I would go into medicine. I was particularly interested in diagnosis - how two people could present almost identical symptoms and have entirely different things going on. When I started studying computer science, I realized I enjoyed asking similar questions. I&apos;m often more interested in understanding why something went wrong than in simply getting it to work.
                 </p>
                 <p>
                   Outside of CS, I love dancing, making music, painting, and playing pickleball. I tend to get a little too invested in whatever I&apos;m working on, which means there&apos;s a good chance I&apos;ll spend hours trying to get a painting right or getting a song up to tempo. I don&apos;t think I&apos;ve ever been particularly good at leaving a question unanswered. Sometimes that&apos;s useful, and sometimes it just means I&apos;m still awake at 2 a.m. reading about something I had no intention of learning that day.
                 </p>
-              </div>
             </div>
           </div>
         </section>
@@ -408,7 +406,7 @@ export default function App() {
                 <button
                   type="button"
                   aria-label="Show previous projects"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 bg-white/[0.025] text-foreground transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   onClick={() => emblaApi?.scrollPrev()}
                 >
                   <ChevronLeft aria-hidden="true" className="h-5 w-5" />
@@ -416,7 +414,7 @@ export default function App() {
                 <button
                   type="button"
                   aria-label="Show next projects"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary/25 bg-white/[0.025] text-foreground transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   onClick={() => emblaApi?.scrollNext()}
                 >
                   <ChevronRight aria-hidden="true" className="h-5 w-5" />
@@ -430,18 +428,15 @@ export default function App() {
                     <article
                       aria-label={`${index + 1} of ${projects.length}`}
                       aria-roledescription="slide"
-                      className="project-item group min-w-0 flex-[0_0_100%] pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333333%]"
+                      className="project-item group min-w-0 flex-[0_0_100%] rounded-xl border border-primary/10 bg-[#19131f]/65 p-4 pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333333%]"
                       key={project.title}
                       role="group"
                     >
-                      <div className="overflow-hidden rounded-md border border-white/10 bg-[#19171b]">
+                      <div className="overflow-hidden rounded-lg border border-white/10 bg-[#19131f]">
                         <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
                       </div>
                       <div className="flex items-start justify-between gap-4 pt-5">
-                        <div className="flex min-w-0 items-start gap-3">
-                          <span className="pt-1 text-xs tabular-nums text-primary">0{index + 1}</span>
-                          <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
-                        </div>
+                        <h3 className="min-w-0 font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
                         <div className="flex shrink-0 items-center gap-3">
                           {isRealLink(project.github) && (
                             <a aria-label={`${project.title} source code`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.github} target="_blank" rel="noopener noreferrer">
@@ -458,7 +453,7 @@ export default function App() {
                       <p className="mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-x-3 gap-y-2">
                         {project.tags.map((tag) => (
-                          <li className="rounded-sm bg-white/[0.05] px-2 py-1 text-xs text-[#d5cbd0]" key={tag}>{tag}</li>
+                          <li className="rounded-full border border-primary/20 bg-primary/[0.08] px-2.5 py-1 text-xs text-[#f1d8e6]" key={tag}>{tag}</li>
                         ))}
                       </ul>
                     </article>
@@ -532,14 +527,13 @@ export default function App() {
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="leadership-heading" icon={GraduationCap}>Leadership & Involvement</SectionHeading>
             <div className="grid gap-4 sm:grid-cols-2">
-              {extracurriculars.map((activity, index) => (
+              {extracurriculars.map((activity) => (
                 <article className="leadership-item rounded-md border border-white/[0.08] bg-white/[0.025] p-5 md:p-6" key={activity.title}>
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div>
                       <h3 className="font-heading text-lg font-semibold text-foreground">{activity.title}</h3>
                       <p className="mt-1 text-sm text-primary">{activity.organization}</p>
                     </div>
-                    <span className="shrink-0 text-xs text-muted-foreground">0{index + 1}</span>
                   </div>
                   <p className="mb-4 text-xs text-muted-foreground">{activity.period}</p>
                   <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -566,12 +560,12 @@ export default function App() {
                 ][index];
 
                 return (
-                  <article className={`interest-tile group flex min-h-48 flex-col justify-between rounded-md border border-white/[0.07] p-5 md:min-h-52 md:p-6 ${layout}`} key={interest.name}>
+                  <article className={`interest-tile group flex min-h-36 flex-col rounded-xl border border-white/[0.1] p-5 transition-transform duration-300 hover:-translate-y-1 md:min-h-40 md:p-6 ${layout}`} key={interest.name}>
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="font-heading text-xl font-semibold text-foreground">{interest.name}</h3>
-                      <InterestIcon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary/90 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" strokeWidth={1.6} />
+                      <InterestIcon aria-hidden="true" className="h-6 w-6 shrink-0 text-primary transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.6} />
                     </div>
-                    <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">{interest.description}</p>
+                    <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{interest.description}</p>
                   </article>
                 );
               })}
@@ -579,7 +573,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" aria-labelledby="contact-heading" className="section-band section-tint">
+        <section id="contact" aria-labelledby="contact-heading" className="ambient-contact">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <div className="max-w-3xl">
               <SectionHeading id="contact-heading" icon={Sparkles}>Let&apos;s Connect!</SectionHeading>
@@ -587,16 +581,16 @@ export default function App() {
                 I&apos;m always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <a className="inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-[#24141c] transition-colors hover:bg-[#f5bfd0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="mailto:anoushka.piduru@gmail.com">
+                <a className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-[#241018] shadow-[0_6px_22px_rgba(244,114,182,0.17)] hover:bg-[#fb91c4] hover:shadow-[0_8px_28px_rgba(244,114,182,0.25)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="mailto:anoushka.piduru@gmail.com">
                   <Mail aria-hidden="true" className="h-4 w-4" />
                   anoushka.piduru@gmail.com
                 </a>
-                <a aria-label="GitHub profile: anoushka-p16" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://github.com/anoushka-p16" target="_blank" rel="noopener noreferrer">
+                <a aria-label="GitHub profile: anoushka-p16" className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/25 bg-white/[0.025] px-5 py-2.5 text-sm text-foreground hover:border-primary/50 hover:bg-primary/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://github.com/anoushka-p16" target="_blank" rel="noopener noreferrer">
                   <Github aria-hidden="true" className="h-4 w-4" />
                   anoushka-p16
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </a>
-                <a aria-label="LinkedIn profile: Anoushka Piduru" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/15 px-4 py-2.5 text-sm text-foreground transition-colors hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://linkedin.com/in/anoushka-piduru" target="_blank" rel="noopener noreferrer">
+                <a aria-label="LinkedIn profile: Anoushka Piduru" className="pill-action inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/25 bg-white/[0.025] px-5 py-2.5 text-sm text-foreground hover:border-primary/50 hover:bg-primary/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="https://linkedin.com/in/anoushka-piduru" target="_blank" rel="noopener noreferrer">
                   <Linkedin aria-hidden="true" className="h-4 w-4" />
                   LinkedIn
                   <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />

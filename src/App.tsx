@@ -29,6 +29,9 @@ import meImg from "./components/images/me.jpeg";
 import artAnalyzeImg from "./components/images/artanalyze.png";
 import igaImg from "./components/images/iga.png";
 import filmImg from "./components/images/filmy.png";
+import jpmcLogo from "./components/images/jpmclogo.png";
+import inoLogo from "./components/images/inologo.png";
+import ncsuLogo from "./components/images/ncsulogo.png";
 
 const navigation = [
   { id: "about", label: "About" },
@@ -93,37 +96,49 @@ const projects = [
 
 const experiences = [
   {
-    title: "JPMorgan Chase & Co.",
-    company: "Software Engineering Intern",
-    projectName: "Fault Injection & Dependency Agent",
+    company: "JPMorgan Chase & Co.",
+    position: "Software Engineering Intern",
+    logo: jpmcLogo,
+    projectTitle: "Fault Injection & Dependency Agent",
     location: "New York, NY",
     period: "Jun - Aug 2026",
-    description: [
-      "Built a chaos-engineering pipeline to simulate AWS Lambda failures and measure downstream resilience at 10,000+ requests/minute, focused on DNS/EC2 infrastructure.",
-      "Automated load generation, fault injection, analysis, and reporting, cutting manual validation 70%; built a dependency-graph agent mapping 100+ AWS resources and reducing root-cause analysis time 35x.",
+    summary: "Built an AWS chaos-engineering pipeline and dependency-graph agent to automate resilience testing and accelerate root-cause analysis.",
+    metrics: [
+      { value: "70%", label: "Less manual validation" },
+      { value: "35×", label: "Faster root-cause analysis" },
+      { value: "100+", label: "AWS resources mapped" },
+      { value: "10K+", label: "Requests tested per minute" },
     ],
+    technologies: ["AWS", "AWS Lambda", "DNS", "EC2"],
   },
   {
-    title: "iNovate Solutions",
-    company: "Software Engineering Intern",
-    projectName: "RAG Assistant",
+    company: "iNovate Solutions",
+    position: "Software Engineering Intern",
+    logo: inoLogo,
+    projectTitle: "RAG Assistant",
     location: "Herndon, VA",
     period: "May - Aug 2025",
-    description: [
-      "Built a Retrieval-Augmented Generation (RAG) assistant over 500+ indexed internal documents; improved retrieval accuracy 60% using Azure OpenAI and Cognitive Search.",
-      "Implemented a FastAPI and CosmosDB backend for query and feedback logging, plus a responsive React dashboard.",
+    summary: "Developed an AI-powered document assistant with a FastAPI backend and React dashboard for document retrieval, query tracking, and user feedback.",
+    metrics: [
+      { value: "500+", label: "Documents indexed" },
+      { value: "60%", label: "Improved retrieval accuracy" },
     ],
+    technologies: ["RAG", "Azure OpenAI", "Cognitive Search", "FastAPI", "CosmosDB", "React"],
   },
   {
-    title: "Machine Learning Research NCSU",
-    company: "NCSU Research",
-    projectName: "Anticancer Drug Prediction",
+    company: "NC State University",
+    position: "Machine Learning Research",
+    logo: ncsuLogo,
+    projectTitle: "Anticancer Drug Discovery",
     location: "Raleigh, NC",
     period: "Oct 2024 - Jan 2026",
-    description: [
-      "Built a BLASTP + MCL pipeline clustering 20,000 protein sequences across 10+ genomic datasets to study biosynthetic gene clusters (BGCs) for anticancer drug discovery.",
-      "Automated preprocessing, reducing data preparation time 80%; analyzed cluster distributions to guide downstream ML modeling.",
+    summary: "Developed a bioinformatics pipeline to cluster protein sequences, identify biosynthetic gene clusters, and support downstream machine learning modeling for anticancer drug discovery.",
+    metrics: [
+      { value: "20K", label: "Protein sequences clustered" },
+      { value: "10+", label: "Genomic datasets analyzed" },
+      { value: "80%", label: "Less data preparation time" },
     ],
+    technologies: ["BLASTP", "MCL", "Machine learning"],
   },
 ];
 
@@ -191,20 +206,6 @@ function SectionHeading({
         {children}
       </h2>
     </div>
-  );
-}
-
-function MetricText({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(10,000\+|70%|100\+|35x|500\+|60%|20,000|10\+|80%)/g).map((part, index) =>
-        /^(10,000\+|70%|100\+|35x|500\+|60%|20,000|10\+|80%)$/.test(part) ? (
-          <strong className="font-semibold text-foreground" key={index}>{part}</strong>
-        ) : (
-          <span key={index}>{part}</span>
-        ),
-      )}
-    </>
   );
 }
 
@@ -360,32 +361,50 @@ export default function App() {
             <SectionHeading id="experience-heading" icon={Briefcase}>Experience</SectionHeading>
             <ol className="relative ml-2 border-l border-white/10">
               {experiences.map((experience) => (
-                <li className="relative pb-12 pl-7 last:pb-0 md:pl-10" key={experience.title}>
-                  <span aria-hidden="true" className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
-                  <article className="grid gap-5 md:grid-cols-[minmax(13rem,0.7fr)_1.3fr] md:gap-12">
-                    <div>
-                      <h3 className="font-heading text-xl font-semibold text-foreground">{experience.title}</h3>
-                      <p className="mt-1 text-sm font-medium text-primary">{experience.company}</p>
-                      <p className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground">
-                        <CalendarDays aria-hidden="true" className="h-4 w-4 text-primary/80" />
-                        {experience.period}
-                      </p>
-                      <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted-foreground md:flex">
-                        <MapPin aria-hidden="true" className="h-4 w-4 text-primary/80" />
-                        {experience.location}
-                      </p>
+                <li className="relative pb-12 pl-7 last:pb-0 md:pl-10" key={experience.company}>
+                  <span aria-hidden="true" className="absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
+                  <article className="experience-entry">
+                    <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
+                          <img alt={`${experience.company} logo`} className="h-full w-full object-contain" src={experience.logo} />
+                        </div>
+                        <div>
+                          <h3 className="font-heading text-xl font-semibold text-foreground">{experience.company}</h3>
+                          <p className="mt-0.5 text-sm font-medium text-primary">{experience.position}</p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground sm:justify-end">
+                        <span className="inline-flex items-center gap-2">
+                          <CalendarDays aria-hidden="true" className="h-4 w-4 text-primary/80" />
+                          {experience.period}
+                        </span>
+                        <span className="inline-flex items-center gap-2">
+                          <MapPin aria-hidden="true" className="h-4 w-4 text-primary/80" />
+                          {experience.location}
+                        </span>
+                      </div>
+                    </header>
+
+                    <div className="mt-6 grid gap-2 md:grid-cols-[minmax(14rem,0.7fr)_1.3fr] md:gap-8">
+                      <h4 className="font-heading text-lg font-semibold text-foreground">{experience.projectTitle}</h4>
+                      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{experience.summary}</p>
                     </div>
-                    <div>
-                      <p className="mb-3 text-xs font-medium uppercase text-primary/90">{experience.projectName}</p>
-                      <ul className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
-                        {experience.description.map((point) => (
-                          <li className="flex gap-3" key={point}>
-                            <span aria-hidden="true" className="mt-[0.55rem] h-1 w-1 shrink-0 rounded-full bg-primary/80" />
-                            <span><MetricText text={point} /></span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+
+                    <dl className={`experience-metrics mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-white/10 py-5 sm:gap-x-6 ${experience.metrics.length === 2 ? "sm:grid-cols-2" : experience.metrics.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+                      {experience.metrics.map((metric) => (
+                        <div className="min-w-0" key={metric.label}>
+                          <dt className="font-heading text-3xl font-semibold leading-none text-primary md:text-4xl">{metric.value}</dt>
+                          <dd className="mt-2 max-w-40 text-xs leading-snug text-muted-foreground sm:text-sm">{metric.label}</dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <ul aria-label={`${experience.company} technologies`} className="mt-4 flex flex-wrap gap-2">
+                      {experience.technologies.map((technology) => (
+                        <li className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-muted-foreground" key={technology}>{technology}</li>
+                      ))}
+                    </ul>
                   </article>
                 </li>
               ))}

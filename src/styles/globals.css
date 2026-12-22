@@ -4,77 +4,43 @@
 :root {
   --font-size: 16px;
 
-  /* 🌑 Core palette: black + pink */
-  --background: #02010a;               /* almost black */
-  --foreground: #f9fafb;               /* very light text */
+  --background: #111014;
+  --foreground: #f4eff1;
 
-  --card: rgba(15, 23, 42, 0.95);      /* dark slate card */
-  --card-foreground: #f9fafb;
+  --card: #1b181d;
+  --card-foreground: #f4eff1;
 
-  --popover: #02010a;
-  --popover-foreground: #f9fafb;
+  --popover: #17151a;
+  --popover-foreground: #f4eff1;
 
-  /* 🎀 Primary + accent = pinks */
-  --primary: #f472b6;                  /* pink-400 */
-  --primary-foreground: #020617;
+  --primary: #e8a7bc;
+  --primary-foreground: #21161b;
 
-  --secondary: rgba(15, 23, 42, 0.9);
-  --secondary-foreground: #e5e7eb;
+  --secondary: #242127;
+  --secondary-foreground: #e7dfe3;
 
-  --muted: rgba(15, 23, 42, 0.8);
-  --muted-foreground: #9ca3af;
+  --muted: #242127;
+  --muted-foreground: #b8adb4;
 
-  --accent: #f9a8d4;                   /* lighter pink accent */
-  --accent-foreground: #020617;
+  --accent: #dca2b5;
+  --accent-foreground: #21161b;
 
-  --destructive: #fb7185;
-  --destructive-foreground: #020617;
+  --destructive: #d97783;
+  --destructive-foreground: #21161b;
 
-  --border: rgba(248, 113, 170, 0.4);  /* soft pink border */
-  --input: rgba(15, 23, 42, 0.9);
-  --input-background: rgba(15, 23, 42, 0.9);
+  --border: rgba(244, 232, 238, 0.12);
+  --input: #242127;
+  --input-background: #242127;
   --switch-background: rgba(24, 24, 27, 1);
 
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #f472b6;                     /* pink focus ring */
+  --ring: #e8a7bc;
+  --radius: 0.4rem;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -120,12 +86,32 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground;
+    min-width: 320px;
+    font-family: "Inter", sans-serif;
+    line-height: 1.65;
   }
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 /**
@@ -185,4 +171,46 @@
 
 html {
   font-size: var(--font-size);
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  color: #21161b;
+  background: #e8a7bc;
+}
+
+.hero-section {
+  background: #151318;
+}
+
+.section-band {
+  background: #111014;
+}
+
+.section-tint {
+  background: #151318;
+}
+
+.project-item img {
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

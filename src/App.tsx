@@ -366,7 +366,7 @@ export default function App() {
                   <article className="rounded-xl border border-white/[0.08] bg-[#1b1b1e]/90 px-4 py-4 sm:px-5 sm:py-5">
                     <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="flex items-center gap-4">
-                        <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg ${experience.company === "JPMorgan Chase & Co." ? "h-14 w-14 bg-transparent p-0" : "h-11 w-11 bg-white p-1.5"}`}>
+                        <div className={`flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg p-1.5 ${experience.company === "JPMorgan Chase & Co." ? "bg-transparent" : "bg-white"}`}>
                           <img alt={`${experience.company} logo`} className="h-full w-full object-contain" src={experience.logo} />
                         </div>
                         <div>

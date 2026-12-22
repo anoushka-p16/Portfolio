@@ -534,7 +534,7 @@ export default function App() {
           >
             <Code2 className="w-6 h-6 text-primary" />
             <h2 className="text-foreground text-2xl font-semibold tracking-wide">
-              Skills
+              Skills & Certifications
             </h2>
           </motion.div>
           <div className="flex flex-wrap gap-2">
@@ -555,6 +555,13 @@ export default function App() {
                 </Badge>
               </motion.div>
             ))}
+          </div>
+          <div className="mt-8 border-t border-border/60 pt-6">
+            <h3 className="mb-2 text-sm font-medium uppercase tracking-wide text-primary">
+              Certification
+            </h3>
+            <p className="font-semibold text-foreground">Microsoft Certified: Azure Fundamentals</p>
+            <p className="mt-1 text-sm text-muted-foreground">Issued January 2026 · Microsoft</p>
           </div>
         </div>
       </section>

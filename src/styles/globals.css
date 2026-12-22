@@ -201,6 +201,36 @@ section[id] {
   background: #151517;
 }
 
+.about-copy-frame {
+  position: relative;
+  padding-inline: 1.5rem;
+}
+
+.about-copy-frame::before,
+.about-copy-frame::after {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 9999px;
+  background: rgba(244, 114, 182, 0.42);
+  content: "";
+}
+
+.about-copy-frame::before {
+  left: 0;
+}
+
+.about-copy-frame::after {
+  right: 0;
+}
+
+@media (min-width: 768px) {
+  .about-copy-frame {
+    padding-inline: 2rem;
+  }
+}
+
 .project-item img {
   backface-visibility: hidden;
 }

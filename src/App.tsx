@@ -334,7 +334,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <div className="order-1 mx-auto w-full max-w-[330px] lg:order-2 lg:ml-auto">
+            <div className="order-1 mx-auto w-full max-w-[300px] lg:order-2 lg:ml-auto">
               <div className="headshot-frame overflow-hidden rounded-[1.4rem] border bg-[#19131f]">
                 <img className="aspect-[4/5] w-full object-cover" src={meImg} alt="Anoushka" fetchPriority="high" />
               </div>
@@ -366,7 +366,7 @@ export default function App() {
                   <article className="rounded-xl border border-white/[0.08] bg-[#1a1420]/85 px-4 py-4 sm:px-5 sm:py-5">
                     <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="flex items-center gap-4">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
+                        <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg ${experience.company === "JPMorgan Chase & Co." ? "h-14 w-14 bg-transparent p-0" : "h-11 w-11 bg-white p-1.5"}`}>
                           <img alt={`${experience.company} logo`} className="h-full w-full object-contain" src={experience.logo} />
                         </div>
                         <div>

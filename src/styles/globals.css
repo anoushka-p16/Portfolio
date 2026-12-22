@@ -203,7 +203,8 @@ section[id] {
 
 .about-copy-frame {
   position: relative;
-  padding-inline: 1.5rem;
+  margin-inline: 1.25rem;
+  padding-inline: 2rem;
 }
 
 .about-copy-frame::before,
@@ -227,7 +228,8 @@ section[id] {
 
 @media (min-width: 768px) {
   .about-copy-frame {
-    padding-inline: 2rem;
+    margin-inline: 2rem;
+    padding-inline: 3.5rem;
   }
 }
 

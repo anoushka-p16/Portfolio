@@ -345,7 +345,7 @@ export default function App() {
         <section id="about" aria-labelledby="about-heading" className="section-band">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="about-heading" icon={Sparkles}>About Me</SectionHeading>
-            <div className="about-copy-frame mx-auto max-w-3xl space-y-6 text-lg leading-[1.85] text-muted-foreground">
+            <div className="about-copy-frame space-y-6 text-lg leading-[1.85] text-muted-foreground">
                 <p>
                   For most of my life, I thought I would go into medicine. I was particularly interested in diagnosis - how two people could present almost identical symptoms and have entirely different things going on. When I started studying computer science, I realized I enjoyed asking similar questions. I&apos;m often more interested in understanding why something went wrong than in simply getting it to work.
                 </p>

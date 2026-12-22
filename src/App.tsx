@@ -470,8 +470,7 @@ export default function App() {
               <p className="mb-6 text-base text-muted-foreground">Aug 2023 - May 2027</p>
               <div className="flex flex-wrap gap-3">
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">GPA 3.9 / 4.0</span>
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">Dean&apos;s List</span>
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">Aug 2023 - May 2027</span>
+                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-sm text-primary">Dean&apos;s List 2023 - 2026</span>
               </div>
             </div>
           </motion.div>

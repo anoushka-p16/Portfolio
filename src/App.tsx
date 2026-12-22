@@ -5,6 +5,8 @@ import {
   Briefcase,
   CalendarDays,
   Camera,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Dumbbell,
   ExternalLink,
@@ -22,6 +24,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import useEmblaCarousel from "embla-carousel-react";
 import meImg from "./components/images/me.jpeg";
 import artAnalyzeImg from "./components/images/artanalyze.png";
 import igaImg from "./components/images/iga.png";
@@ -212,6 +215,9 @@ function isRealLink(link?: string) {
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true });
+  const [selectedProject, setSelectedProject] = useState(0);
+  const [projectSnapCount, setProjectSnapCount] = useState(0);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
@@ -229,6 +235,24 @@ export default function App() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const updateSelectedProject = () => {
+      setSelectedProject(emblaApi.selectedScrollSnap());
+      setProjectSnapCount(emblaApi.scrollSnapList().length);
+    };
+
+    updateSelectedProject();
+    emblaApi.on("select", updateSelectedProject);
+    emblaApi.on("reInit", updateSelectedProject);
+
+    return () => {
+      emblaApi.off("select", updateSelectedProject);
+      emblaApi.off("reInit", updateSelectedProject);
+    };
+  }, [emblaApi]);
 
   return (
     <div className="site-shell min-h-screen bg-background text-foreground">
@@ -374,38 +398,85 @@ export default function App() {
         <section id="projects" aria-labelledby="projects-heading" className="section-band">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="projects-heading" icon={Code2}>Things I&apos;ve Been Building</SectionHeading>
-            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-12">
-              {projects.map((project, index) => (
-                <article className="project-item group min-w-0" key={project.title}>
-                  <div className="overflow-hidden rounded-md border border-white/10 bg-[#19171b]">
-                    <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
-                  </div>
-                  <div className="flex items-start justify-between gap-4 pt-5">
-                    <div className="flex min-w-0 items-start gap-3">
-                      <span className="pt-1 text-xs tabular-nums text-primary">0{index + 1}</span>
-                      <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-3">
-                      {isRealLink(project.github) && (
-                        <a aria-label={`${project.title} source code`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.github} target="_blank" rel="noopener noreferrer">
-                          <Github aria-hidden="true" className="h-4 w-4" />
-                        </a>
-                      )}
-                      {isRealLink(project.demo) && (
-                        <a aria-label={`${project.title} live demo`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.demo} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <p className="mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-                  <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-x-3 gap-y-2">
-                    {project.tags.map((tag) => (
-                      <li className="rounded-sm bg-white/[0.05] px-2 py-1 text-xs text-[#d5cbd0]" key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <p aria-live="polite" className="text-sm text-muted-foreground">
+                <span className="tabular-nums text-foreground">{String(selectedProject + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true"> / </span>
+                {String(projectSnapCount).padStart(2, "0")}
+              </p>
+              <div aria-label="Project carousel controls" className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Show previous projects"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  onClick={() => emblaApi?.scrollPrev()}
+                >
+                  <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show next projects"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-foreground transition-colors hover:border-primary/60 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  onClick={() => emblaApi?.scrollNext()}
+                >
+                  <ChevronRight aria-hidden="true" className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+            <div aria-label="Project carousel" aria-roledescription="carousel" className="min-w-0">
+              <div className="-ml-4 overflow-hidden" ref={emblaRef}>
+                <div className="flex touch-pan-y">
+                  {projects.map((project, index) => (
+                    <article
+                      aria-label={`${index + 1} of ${projects.length}`}
+                      aria-roledescription="slide"
+                      className="project-item group min-w-0 flex-[0_0_100%] pl-4 sm:flex-[0_0_50%] lg:flex-[0_0_33.333333%]"
+                      key={project.title}
+                      role="group"
+                    >
+                      <div className="overflow-hidden rounded-md border border-white/10 bg-[#19171b]">
+                        <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
+                      </div>
+                      <div className="flex items-start justify-between gap-4 pt-5">
+                        <div className="flex min-w-0 items-start gap-3">
+                          <span className="pt-1 text-xs tabular-nums text-primary">0{index + 1}</span>
+                          <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-3">
+                          {isRealLink(project.github) && (
+                            <a aria-label={`${project.title} source code`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.github} target="_blank" rel="noopener noreferrer">
+                              <Github aria-hidden="true" className="h-4 w-4" />
+                            </a>
+                          )}
+                          {isRealLink(project.demo) && (
+                            <a aria-label={`${project.title} live demo`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.demo} target="_blank" rel="noopener noreferrer">
+                              <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                      <p className="mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                      <ul aria-label={`${project.title} technologies`} className="mt-4 flex flex-wrap gap-x-3 gap-y-2">
+                        {project.tags.map((tag) => (
+                          <li className="rounded-sm bg-white/[0.05] px-2 py-1 text-xs text-[#d5cbd0]" key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </div>
+              <div aria-label="Choose project slide" className="mt-6 flex justify-center gap-2">
+                {Array.from({ length: projectSnapCount }, (_, index) => (
+                  <button
+                    aria-label={`Go to project slide ${index + 1}`}
+                    aria-current={selectedProject === index ? "true" : undefined}
+                    className={`h-2 rounded-full transition-all ${selectedProject === index ? "w-6 bg-primary" : "w-2 bg-white/25 hover:bg-white/50"}`}
+                    key={index}
+                    onClick={() => emblaApi?.scrollTo(index)}
+                    type="button"
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </section>

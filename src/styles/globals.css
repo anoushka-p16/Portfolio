@@ -4,23 +4,23 @@
 :root {
   --font-size: 16px;
 
-  --background: #100c14;
-  --foreground: #f7f2f6;
+  --background: #111113;
+  --foreground: #f5f3f5;
 
-  --card: #19131f;
-  --card-foreground: #f7f2f6;
+  --card: #1b1b1e;
+  --card-foreground: #f5f3f5;
 
-  --popover: #17111d;
-  --popover-foreground: #f7f2f6;
+  --popover: #18181b;
+  --popover-foreground: #f5f3f5;
 
   --primary: #f472b6;
   --primary-foreground: #241018;
 
-  --secondary: #241a2b;
-  --secondary-foreground: #eee4ed;
+  --secondary: #252528;
+  --secondary-foreground: #e8e5e9;
 
-  --muted: #211a27;
-  --muted-foreground: #c4b8c5;
+  --muted: #222225;
+  --muted-foreground: #bdb9c0;
 
   --accent: #c084fc;
   --accent-foreground: #1c1027;
@@ -28,9 +28,9 @@
   --destructive: #e87991;
   --destructive-foreground: #241018;
 
-  --border: rgba(244, 185, 218, 0.16);
-  --input: #211a27;
-  --input-background: #211a27;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: #242427;
+  --input-background: #242427;
   --switch-background: rgba(24, 24, 27, 1);
 
   --font-weight-medium: 500;
@@ -188,17 +188,17 @@ section[id] {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(192, 132, 252, 0.14), transparent 42%),
-    radial-gradient(ellipse at 88% 40%, rgba(244, 114, 182, 0.12), transparent 35%),
-    #120d17;
+    radial-gradient(ellipse at 18% 0%, rgba(192, 132, 252, 0.07), transparent 42%),
+    radial-gradient(ellipse at 88% 40%, rgba(244, 114, 182, 0.065), transparent 35%),
+    #131315;
 }
 
 .section-band {
-  background: #100c14;
+  background: #111113;
 }
 
 .section-tint {
-  background: #15101b;
+  background: #151517;
 }
 
 .project-item img {
@@ -213,21 +213,21 @@ section[id] {
 }
 
 .headshot-frame {
-  border-color: rgba(244, 114, 182, 0.42);
-  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.12), 0 16px 54px rgba(244, 114, 182, 0.12);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.06), 0 16px 54px rgba(244, 114, 182, 0.075);
   transition: box-shadow 250ms ease, border-color 250ms ease;
 }
 
 .headshot-frame:hover {
-  border-color: rgba(244, 114, 182, 0.72);
-  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.2), 0 18px 60px rgba(244, 114, 182, 0.2);
+  border-color: rgba(244, 114, 182, 0.5);
+  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.1), 0 18px 60px rgba(244, 114, 182, 0.14);
 }
 
 .ambient-contact {
   background:
-    radial-gradient(ellipse at 16% 75%, rgba(192, 132, 252, 0.12), transparent 40%),
-    radial-gradient(ellipse at 82% 30%, rgba(244, 114, 182, 0.12), transparent 38%),
-    #15101b;
+    radial-gradient(ellipse at 16% 75%, rgba(192, 132, 252, 0.07), transparent 40%),
+    radial-gradient(ellipse at 82% 30%, rgba(244, 114, 182, 0.065), transparent 38%),
+    #151517;
 }
 
 .pill-action {
@@ -275,21 +275,21 @@ section[id] {
 
 .project-item:hover {
   transform: translateY(-4px);
-  border-color: rgba(244, 114, 182, 0.34);
-  background-color: rgba(42, 27, 46, 0.92);
-  box-shadow: 0 16px 44px rgba(8, 3, 12, 0.28), 0 6px 24px rgba(244, 114, 182, 0.08);
+  border-color: rgba(244, 114, 182, 0.26);
+  background-color: rgba(37, 36, 40, 0.96);
+  box-shadow: 0 16px 44px rgba(8, 3, 12, 0.24), 0 6px 24px rgba(244, 114, 182, 0.045);
 }
 
 .interest-tile:nth-child(3n + 1) {
-  background-image: linear-gradient(145deg, rgba(244, 114, 182, 0.095), rgba(34, 24, 39, 0.94) 62%);
+  background-image: linear-gradient(145deg, rgba(244, 114, 182, 0.035), rgba(34, 33, 36, 0.96) 62%);
 }
 
 .interest-tile:nth-child(3n + 2) {
-  background-image: linear-gradient(145deg, rgba(192, 132, 252, 0.105), rgba(27, 25, 38, 0.96) 62%);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(29, 29, 32, 0.97) 62%);
 }
 
 .interest-tile:nth-child(3n) {
-  background-image: linear-gradient(145deg, rgba(244, 114, 182, 0.06), rgba(30, 25, 36, 0.96) 68%);
+  background-image: linear-gradient(145deg, rgba(192, 132, 252, 0.035), rgba(31, 30, 34, 0.97) 68%);
 }
 
 @media (prefers-reduced-motion: reduce) {

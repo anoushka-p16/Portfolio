@@ -257,7 +257,7 @@ export default function App() {
 
   return (
     <div className="site-shell min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-primary/10 bg-[#100c14]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111113]/90 backdrop-blur-xl">
         <nav aria-label="Main navigation" className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
           <a className="inline-flex items-center gap-2 font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka, home">
             <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
@@ -286,7 +286,7 @@ export default function App() {
           >
             {mobileMenuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
           </button>
-          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-primary/15 bg-[#100c14] px-5 py-3 shadow-xl lg:hidden">
+          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-white/10 bg-[#111113] px-5 py-3 shadow-xl lg:hidden">
               <div className="grid grid-cols-2 gap-x-5 gap-y-1">
                 {navigation.map((item) => (
                   <a
@@ -335,7 +335,7 @@ export default function App() {
               </div>
             </div>
             <div className="order-1 mx-auto w-full max-w-[300px] lg:order-2 lg:ml-auto">
-              <div className="headshot-frame overflow-hidden rounded-[1.4rem] border bg-[#19131f]">
+              <div className="headshot-frame overflow-hidden rounded-[1.4rem] border bg-[#19191c]">
                 <img className="aspect-[4/5] w-full object-cover" src={meImg} alt="Anoushka" fetchPriority="high" />
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function App() {
               {experiences.map((experience) => (
                 <li className="relative pb-7 pl-7 last:pb-0 md:pl-10" key={experience.company}>
                   <span aria-hidden="true" className="absolute -left-[5px] top-6 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
-                  <article className="rounded-xl border border-white/[0.08] bg-[#1a1420]/85 px-4 py-4 sm:px-5 sm:py-5">
+                  <article className="rounded-xl border border-white/[0.08] bg-[#1b1b1e]/90 px-4 py-4 sm:px-5 sm:py-5">
                     <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="flex items-center gap-4">
                         <div className={`flex shrink-0 items-center justify-center overflow-hidden rounded-lg ${experience.company === "JPMorgan Chase & Co." ? "h-14 w-14 bg-transparent p-0" : "h-11 w-11 bg-white p-1.5"}`}>
@@ -444,14 +444,14 @@ export default function App() {
               <div className="overflow-hidden" ref={emblaRef}>
                 <div className="project-carousel-track flex touch-pan-y">
                   {projects.map((project, index) => (
-                    <article
+                      <article
                       aria-label={`${index + 1} of ${projects.length}`}
                       aria-roledescription="slide"
-                      className="project-slide project-item group min-w-0 rounded-xl border border-primary/10 bg-[#19131f]/65 p-4"
+                        className="project-slide project-item group min-w-0 rounded-xl border border-white/10 bg-[#1b1b1e]/85 p-4"
                       key={project.title}
                       role="group"
                     >
-                      <div className="overflow-hidden rounded-lg border border-white/10 bg-[#19131f]">
+                      <div className="overflow-hidden rounded-lg border border-white/10 bg-[#19191c]">
                         <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
                       </div>
                       <div className="flex items-start justify-between gap-4 pt-5">
@@ -472,7 +472,7 @@ export default function App() {
                       <p className="project-description mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
                       <ul aria-label={`${project.title} technologies`} className="project-tags mt-4 flex flex-wrap gap-x-3 gap-y-2">
                         {project.tags.map((tag) => (
-                          <li className="rounded-full border border-primary/20 bg-primary/[0.08] px-2.5 py-1 text-xs text-[#f1d8e6]" key={tag}>{tag}</li>
+                          <li className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-[#dedbe0]" key={tag}>{tag}</li>
                         ))}
                       </ul>
                     </article>
@@ -498,13 +498,13 @@ export default function App() {
         <section id="education" aria-labelledby="education-heading" className="section-band section-tint">
           <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="education-heading" icon={GraduationCap}>Education</SectionHeading>
-            <div className="rounded-2xl border border-primary/20 bg-gradient-to-br from-[#211526] via-[#19131f] to-[#201522] p-6 shadow-[0_16px_42px_rgba(7,3,12,0.24)] md:p-8">
+            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#222225] via-[#1b1b1e] to-[#202023] p-6 shadow-[0_16px_42px_rgba(7,3,12,0.2)] md:p-8">
               <p className="text-sm font-medium uppercase tracking-wide text-primary">North Carolina State University • Raleigh, NC</p>
               <h3 className="mt-4 font-heading text-2xl font-semibold text-foreground md:text-3xl">B.S. in Computer Science</h3>
               <p className="mt-1 text-base text-muted-foreground">Aug 2023 - May 2027</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <span className="rounded-full border border-primary/30 bg-primary/[0.09] px-3 py-1.5 text-sm text-[#f4d8e6]">GPA 3.9 / 4.0</span>
-                <span className="rounded-full border border-primary/30 bg-primary/[0.09] px-3 py-1.5 text-sm text-[#f4d8e6]">Dean&apos;s List 2023 - 2026</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">GPA 3.9 / 4.0</span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">Dean&apos;s List 2023 - 2026</span>
               </div>
             </div>
           </div>
@@ -566,11 +566,11 @@ export default function App() {
               {interests.map((interest, index) => {
                 const InterestIcon = interest.icon;
                 const layout = [
-                  "md:col-span-7 bg-[#211b20]",
-                  "md:col-span-5 bg-[#1a1b20]",
-                  "md:col-span-5 bg-[#1d1a20]",
-                  "md:col-span-3 bg-[#211b20]",
-                  "md:col-span-4 bg-[#1a1b20]",
+                  "md:col-span-7 bg-[#222225]",
+                  "md:col-span-5 bg-[#1d1d20]",
+                  "md:col-span-5 bg-[#202023]",
+                  "md:col-span-3 bg-[#222225]",
+                  "md:col-span-4 bg-[#1d1d20]",
                 ][index];
 
                 return (

@@ -334,7 +334,7 @@ export default function App() {
             </div>
             
             <motion.div 
-              className="relative w-full max-w-[360px] mx-auto lg:ml-auto lg:mr-0"
+              className="relative w-full max-w-[330px] mx-auto lg:ml-auto lg:mr-0"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.3 }}

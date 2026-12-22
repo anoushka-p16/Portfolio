@@ -359,14 +359,14 @@ export default function App() {
         <section id="experience" aria-labelledby="experience-heading" className="section-band section-tint">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="experience-heading" icon={Briefcase}>Experience</SectionHeading>
-            <ol className="relative ml-2 border-l border-white/10">
+            <ol className="relative ml-2 max-w-5xl border-l border-white/10">
               {experiences.map((experience) => (
-                <li className="relative pb-12 pl-7 last:pb-0 md:pl-10" key={experience.company}>
-                  <span aria-hidden="true" className="absolute -left-[5px] top-5 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
-                  <article className="experience-entry">
-                    <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <li className="relative pb-7 pl-7 last:pb-0 md:pl-10" key={experience.company}>
+                  <span aria-hidden="true" className="absolute -left-[5px] top-6 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
+                  <article className="rounded-xl border border-white/[0.08] bg-[#1a1420]/85 px-4 py-4 sm:px-5 sm:py-5">
+                    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
                       <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
                           <img alt={`${experience.company} logo`} className="h-full w-full object-contain" src={experience.logo} />
                         </div>
                         <div>
@@ -374,7 +374,7 @@ export default function App() {
                           <p className="mt-0.5 text-sm font-medium text-primary">{experience.position}</p>
                         </div>
                       </div>
-                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground sm:justify-end">
+                      <div className="flex flex-col gap-1 text-sm text-muted-foreground sm:items-end sm:text-right">
                         <span className="inline-flex items-center gap-2">
                           <CalendarDays aria-hidden="true" className="h-4 w-4 text-primary/80" />
                           {experience.period}
@@ -386,23 +386,23 @@ export default function App() {
                       </div>
                     </header>
 
-                    <div className="mt-6 grid gap-2 md:grid-cols-[minmax(14rem,0.7fr)_1.3fr] md:gap-8">
+                    <div className="mt-4">
                       <h4 className="font-heading text-lg font-semibold text-foreground">{experience.projectTitle}</h4>
-                      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{experience.summary}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{experience.summary}</p>
                     </div>
 
-                    <dl className={`experience-metrics mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-white/10 py-5 sm:gap-x-6 ${experience.metrics.length === 2 ? "sm:grid-cols-2" : experience.metrics.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+                    <dl className="mt-4 flex flex-wrap gap-x-4 gap-y-3 sm:gap-x-8">
                       {experience.metrics.map((metric) => (
-                        <div className="min-w-0" key={metric.label}>
-                          <dt className="font-heading text-3xl font-semibold leading-none text-primary md:text-4xl">{metric.value}</dt>
-                          <dd className="mt-2 max-w-40 text-xs leading-snug text-muted-foreground sm:text-sm">{metric.label}</dd>
+                        <div className="min-w-[6.5rem] max-w-[8rem] sm:min-w-[7.25rem] sm:max-w-[9rem]" key={metric.label}>
+                          <dt className="font-heading text-2xl font-semibold leading-none text-primary">{metric.value}</dt>
+                          <dd className="mt-1.5 text-xs leading-snug text-muted-foreground">{metric.label}</dd>
                         </div>
                       ))}
                     </dl>
 
-                    <ul aria-label={`${experience.company} technologies`} className="mt-4 flex flex-wrap gap-2">
+                    <ul aria-label={`${experience.company} technologies`} className="mt-3 flex flex-wrap gap-1.5">
                       {experience.technologies.map((technology) => (
-                        <li className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-muted-foreground" key={technology}>{technology}</li>
+                        <li className="rounded-full border border-white/[0.08] bg-white/[0.025] px-2 py-0.5 text-[11px] leading-5 text-muted-foreground" key={technology}>{technology}</li>
                       ))}
                     </ul>
                   </article>

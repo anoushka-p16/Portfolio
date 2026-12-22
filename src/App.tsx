@@ -80,6 +80,7 @@ export default function App() {
     {
       title: "JPMorgan Chase & Co.",
       company: "Software Engineering Intern",
+      projectName: "Fault Injection & Dependency Agent",
       location: "New York, NY",
       period: "Summer 2026",
       description: [
@@ -91,6 +92,7 @@ export default function App() {
     {
       title: "iNovate Solutions",
       company: "Software Engineering Intern",
+      projectName: "RAG Assistant",
       location: "Herndon, VA",
       period: "Summer 2024",
       description: [
@@ -103,6 +105,7 @@ export default function App() {
     {
       title: "Machine Learning Research NCSU",
       company: "NCSU Research Intern",
+      projectName: "BGCs for Cancer Prediction",
       location: "Raleigh, NC",
       period: "Oct 2024 - Jul 2025",
       description: [

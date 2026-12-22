@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 interface AnimatedExperienceCardProps {
   title: string;
   company: string;
+  projectName?: string;
   location: string;
   period: string;
   description: string[];
@@ -15,6 +16,7 @@ interface AnimatedExperienceCardProps {
 export function AnimatedExperienceCard({ 
   title, 
   company, 
+  projectName,
   location, 
   period, 
   description,
@@ -59,7 +61,7 @@ export function AnimatedExperienceCard({
             </p>
             {type && (
               <span className="inline-flex mt-2 px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wide bg-pink-500/10 text-pink-300/90 border border-primary/30">
-                {type === "work" ? "Work Experience" : "Education"}
+                {projectName ?? (type === "work" ? "Work Experience" : "Education")}
               </span>
             )}
           </div>

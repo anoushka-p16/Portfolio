@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Code2,
   Dumbbell,
-  ExternalLink,
   Github,
   Globe,
   GraduationCap,
@@ -57,40 +56,30 @@ const projects = [
     description: "An engagement platform for the International Girls Academy, enabling 2K+ users to access programs, register for events, and track progress.",
     image: igaImg,
     tags: ["Retrieval-Augmented Generation (RAG)", "Next.js", "TypeScript", "Supabase"],
-    github: "#",
-    demo: "#",
   },
   {
     title: "ArtAnalyze",
     description: "A computer vision + machine learning platform that estimates an artwork's style, difficulty, materials, and time to recreate.",
     image: artAnalyzeImg,
     tags: ["Python", "Uvicorn", "OpenCV", "PyTorch", "Pillow"],
-    github: "#",
-    demo: "#",
   },
   {
     title: "PayRisk",
     description: "A fraud-detection model that improves payment-risk flagging accuracy and explains its decisions.",
     image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2RpbmclMjBsYXB0b3B8ZW58MXx8fHwxNzYxMzIxNjY1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     tags: ["Python", "XGBoost", "SHAP", "SQL", "Pandas", "NumPy", "Scikit-learn"],
-    github: "#",
-    demo: "#",
   },
   {
     title: "FilmFind",
     description: "A social movie platform, enabling users to explore, review, and curate watchlists while receiving ML-powered film recommendations based on their activity.",
     image: filmImg,
     tags: ["Flask", "RESI API", "React", "SQL"],
-    github: "#",
-    demo: "#",
   },
   {
     title: "MenteeSync",
     description: "An automated scheduling system, streamlining coordination for 200+ engineering students.",
     image: "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBkZXNpZ258ZW58MXx8fHwxNzYxMzE4MDQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
     tags: ["Google Calendar API", "SMTP", "Python", "Stripe"],
-    github: "#",
-    demo: "#",
   },
 ];
 
@@ -208,10 +197,6 @@ function SectionHeading({
   );
 }
 
-function isRealLink(link?: string) {
-  return Boolean(link && link !== "#");
-}
-
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -258,9 +243,9 @@ export default function App() {
     <div className="site-shell min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <nav aria-label="Main navigation" className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-          <a className="inline-flex items-center gap-2 font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka, home">
+          <a className="inline-flex items-center gap-2 font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka Piduru, home">
             <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
-            anoushka<span className="text-primary">.</span>
+            Anoushka Piduru
           </a>
           <div className="hidden items-center gap-5 lg:flex">
             {navigation.map((item) => (
@@ -304,11 +289,10 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="hero-section border-b border-white/5">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <section className="hero-section">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <div className="order-2 max-w-2xl lg:order-1">
               <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-primary/30 bg-primary/[0.08] px-3.5 py-2 text-xs font-medium text-primary">
-                <Star aria-hidden="true" className="h-3.5 w-3.5 fill-primary/80" />
                 SOFTWARE ENGINEER
               </div>
               <h1 className="font-heading text-5xl font-medium leading-[1.06] text-foreground sm:text-6xl md:text-7xl">
@@ -342,7 +326,7 @@ export default function App() {
         </section>
 
         <section id="about" aria-labelledby="about-heading" className="section-band">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="about-heading" icon={Sparkles}>About Me</SectionHeading>
             <div className="about-copy-frame space-y-6 text-lg leading-[1.85] text-muted-foreground">
                 <p>
@@ -356,7 +340,7 @@ export default function App() {
         </section>
 
         <section id="experience" aria-labelledby="experience-heading" className="experience-section">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <div className="experience-heading">
               <SectionHeading id="experience-heading" icon={Briefcase}>Experience</SectionHeading>
             </div>
@@ -412,7 +396,7 @@ export default function App() {
         </section>
 
         <section id="projects" aria-labelledby="projects-heading" className="section-band">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="projects-heading" icon={Code2}>Things I&apos;ve Been Building</SectionHeading>
             <div className="mb-5 flex items-center justify-between gap-4">
               <p aria-live="polite" className="text-sm text-muted-foreground">
@@ -444,37 +428,25 @@ export default function App() {
                 <div className="project-carousel-track flex touch-pan-y">
                   {projects.map((project, index) => (
                       <article
-                      aria-label={`${index + 1} of ${projects.length}`}
-                      aria-roledescription="slide"
+                        aria-label={`${index + 1} of ${projects.length}`}
+                        aria-roledescription="slide"
                         className="project-slide project-item group min-w-0 rounded-xl border border-white/10 bg-[#1b1b1e]/85 p-4"
-                      key={project.title}
-                      role="group"
-                    >
-                      <div className="overflow-hidden rounded-lg border border-white/10 bg-[#19191c]">
-                        <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
-                      </div>
-                      <div className="flex items-start justify-between gap-4 pt-5">
-                        <h3 className="min-w-0 font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
-                        <div className="flex shrink-0 items-center gap-3">
-                          {isRealLink(project.github) && (
-                            <a aria-label={`${project.title} source code`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.github} target="_blank" rel="noopener noreferrer">
-                              <Github aria-hidden="true" className="h-4 w-4" />
-                            </a>
-                          )}
-                          {isRealLink(project.demo) && (
-                            <a aria-label={`${project.title} live demo`} className="text-muted-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href={project.demo} target="_blank" rel="noopener noreferrer">
-                              <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                            </a>
-                          )}
+                        key={project.title}
+                        role="group"
+                      >
+                        <div className="overflow-hidden rounded-lg border border-white/10 bg-[#19191c]">
+                          <img className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" src={project.image} alt={`${project.title} project preview`} loading="lazy" />
                         </div>
-                      </div>
-                      <p className="project-description mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
-                      <ul aria-label={`${project.title} technologies`} className="project-tags mt-4 flex flex-wrap gap-x-3 gap-y-2">
-                        {project.tags.map((tag) => (
-                          <li className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-[#dedbe0]" key={tag}>{tag}</li>
-                        ))}
-                      </ul>
-                    </article>
+                        <div className="pt-5">
+                          <h3 className="min-w-0 font-heading text-xl font-semibold leading-snug text-foreground">{project.title}</h3>
+                        </div>
+                        <p className="project-description mt-3 min-h-[3.5rem] text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                        <ul aria-label={`${project.title} technologies`} className="project-tags mt-4 flex flex-wrap gap-x-3 gap-y-2">
+                          {project.tags.map((tag) => (
+                            <li className="rounded-full border border-white/10 bg-white/[0.035] px-2.5 py-1 text-xs text-[#dedbe0]" key={tag}>{tag}</li>
+                          ))}
+                        </ul>
+                      </article>
                   ))}
                 </div>
               </div>
@@ -510,7 +482,7 @@ export default function App() {
         </section>
 
         <section id="skills" aria-labelledby="skills-heading" className="section-band">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="skills-heading" icon={Code2}>Skills & Certifications</SectionHeading>
             <div className="grid gap-7 md:grid-cols-2 md:gap-x-12 md:gap-y-8">
               {skillGroups.map((group) => (
@@ -537,7 +509,7 @@ export default function App() {
         </section>
 
         <section id="leadership" aria-labelledby="leadership-heading" className="section-band section-tint">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="leadership-heading" icon={GraduationCap}>Leadership & Involvement</SectionHeading>
             <div className="grid gap-5 sm:grid-cols-2">
               {extracurriculars.map((activity) => (
@@ -559,7 +531,7 @@ export default function App() {
         </section>
 
         <section id="beyond" aria-labelledby="beyond-heading" className="section-band">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="beyond-heading" icon={Heart}>Beyond CS</SectionHeading>
             <div className="grid gap-3 md:grid-cols-12">
               {interests.map((interest, index) => {
@@ -587,7 +559,7 @@ export default function App() {
         </section>
 
         <section id="contact" aria-labelledby="contact-heading" className="ambient-contact">
-          <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+          <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <div className="max-w-3xl">
               <SectionHeading id="contact-heading" icon={Sparkles}>Let&apos;s Connect!</SectionHeading>
               <p className="text-lg leading-relaxed text-muted-foreground">

@@ -186,19 +186,208 @@ section[id] {
 
 .hero-section {
   position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(ellipse at 18% 0%, rgba(192, 132, 252, 0.07), transparent 42%),
-    radial-gradient(ellipse at 88% 40%, rgba(244, 114, 182, 0.065), transparent 35%),
-    #131315;
 }
 
-.section-band {
-  background: #111113;
+.site-shell {
+  background-color: #111113;
+  background-image:
+    radial-gradient(ellipse 72% 15% at 8% 10%, rgba(230, 160, 194, 0.035), transparent 100%),
+    radial-gradient(ellipse 78% 16% at 92% 32%, rgba(160, 139, 177, 0.035), transparent 100%),
+    radial-gradient(ellipse 80% 18% at 12% 58%, rgba(230, 160, 194, 0.025), transparent 100%),
+    radial-gradient(ellipse 76% 16% at 88% 82%, rgba(160, 139, 177, 0.03), transparent 100%),
+    linear-gradient(180deg, #101013 0%, #151419 23%, #1a171e 49%, #211a23 76%, #1b171e 89%, #121215 100%);
 }
 
+.section-band,
 .section-tint {
-  background: #151517;
+  background: transparent;
+}
+
+.experience-section {
+  background: transparent;
+  color: #f1edf2;
+}
+
+.experience-heading h2 {
+  color: #f1edf2;
+}
+
+.experience-heading svg {
+  color: #f472b6;
+}
+
+.experience-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.experience-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  background: #1b1b1e;
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.leadership-item {
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.experience-card:focus-within,
+.leadership-item:focus-within {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (hover: hover) {
+  .experience-card:hover,
+  .leadership-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.24);
+    background: #202023;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.experience-company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.experience-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.experience-logo {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+
+.experience-company h3 {
+  color: #f1edf2;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.experience-position {
+  margin-top: 0.2rem;
+  color: #b8b1be;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.experience-meta {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  color: #b8b1be;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.experience-meta p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.experience-meta svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: 0 0 auto;
+  color: #8e8792;
+  stroke-width: 1.6;
+}
+
+.experience-details {
+  min-width: 0;
+}
+
+.experience-details h4 {
+  color: #f1edf2;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.experience-summary {
+  margin-top: 0.35rem;
+  color: #b8b1be;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  list-style: none;
+}
+
+.technology-pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9999px;
+  color: #b8b1be;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.technology-pill--large {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+.experience-divider {
+  height: 1px;
+  margin-block: 0.9rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.experience-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.experience-metrics dt {
+  color: #e6a0c2;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.experience-metrics dd {
+  margin-top: 0.25rem;
+  color: #b8b1be;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .experience-card {
+    padding: 1.4rem 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .experience-card {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    gap: 2rem;
+  }
 }
 
 .about-copy-frame {
@@ -256,10 +445,7 @@ section[id] {
 }
 
 .ambient-contact {
-  background:
-    radial-gradient(ellipse at 16% 75%, rgba(192, 132, 252, 0.07), transparent 40%),
-    radial-gradient(ellipse at 82% 30%, rgba(244, 114, 182, 0.065), transparent 38%),
-    #151517;
+  background: transparent;
 }
 
 .pill-action {
@@ -322,6 +508,153 @@ section[id] {
 
 .interest-tile:nth-child(3n) {
   background-image: linear-gradient(145deg, rgba(192, 132, 252, 0.035), rgba(31, 30, 34, 0.97) 68%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(.dark) {
+    color-scheme: light;
+    --background: #f5f3f6;
+    --foreground: #302c33;
+    --card: #ffffff;
+    --card-foreground: #302c33;
+    --popover: #ffffff;
+    --popover-foreground: #302c33;
+    --primary: #b64d79;
+    --primary-foreground: #ffffff;
+    --secondary: #e9e6ec;
+    --secondary-foreground: #39343e;
+    --muted: #ece9ef;
+    --muted-foreground: #625c66;
+    --accent: #eee8f1;
+    --accent-foreground: #423748;
+    --border: rgba(55, 43, 61, 0.15);
+    --input: #ffffff;
+    --input-background: #ffffff;
+    --ring: #b64d79;
+  }
+
+  :root:not(.dark) .site-shell {
+    background-color: #f5f3f6;
+    background-image:
+      radial-gradient(ellipse 72% 15% at 8% 10%, rgba(183, 80, 125, 0.035), transparent 100%),
+      radial-gradient(ellipse 78% 16% at 92% 32%, rgba(133, 111, 148, 0.035), transparent 100%),
+      radial-gradient(ellipse 80% 18% at 12% 58%, rgba(183, 80, 125, 0.025), transparent 100%),
+      radial-gradient(ellipse 76% 16% at 88% 82%, rgba(133, 111, 148, 0.03), transparent 100%),
+      linear-gradient(180deg, #f8f6f8 0%, #f2eff3 25%, #eeebf0 51%, #f1edf2 78%, #f7f4f7 100%);
+  }
+
+  :root:not(.dark) .pill-action.bg-primary {
+    color: #ffffff;
+  }
+
+  :root:not(.dark) .experience-section {
+    color: var(--foreground);
+  }
+
+  :root:not(.dark) .experience-heading h2 {
+    color: var(--foreground);
+  }
+
+  :root:not(.dark) .experience-card {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  :root:not(.dark) .experience-card:hover {
+    border-color: rgba(55, 43, 61, 0.25);
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(48, 36, 54, 0.08);
+  }
+
+  :root:not(.dark) .experience-company h3,
+  :root:not(.dark) .experience-details h4 {
+    color: var(--foreground);
+  }
+
+  :root:not(.dark) .experience-position,
+  :root:not(.dark) .experience-meta,
+  :root:not(.dark) .experience-summary,
+  :root:not(.dark) .experience-metrics dd {
+    color: var(--muted-foreground);
+  }
+
+  :root:not(.dark) .experience-meta svg {
+    color: #77707b;
+  }
+
+  :root:not(.dark) .experience-technologies .technology-pill {
+    border-color: rgba(55, 43, 61, 0.18);
+    color: #625c66;
+  }
+
+  :root:not(.dark) .experience-divider {
+    background: rgba(55, 43, 61, 0.14);
+  }
+
+  :root:not(.dark) .experience-metrics dt {
+    color: #b64d79;
+  }
+
+  :root:not(.dark) .project-item {
+    border-color: var(--border);
+    background-color: rgba(255, 255, 255, 0.82);
+  }
+
+  :root:not(.dark) .project-item:hover {
+    border-color: rgba(55, 43, 61, 0.24);
+    background-color: #ffffff;
+    box-shadow: 0 12px 30px rgba(48, 36, 54, 0.09);
+  }
+
+  :root:not(.dark) .project-tags li {
+    border-color: rgba(55, 43, 61, 0.16);
+    background-color: rgba(48, 44, 51, 0.035);
+    color: var(--muted-foreground);
+  }
+
+  :root:not(.dark) .education-card {
+    border-color: var(--border);
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgba(48, 36, 54, 0.07);
+  }
+
+  :root:not(.dark) .education-card .rounded-full {
+    border-color: rgba(182, 77, 121, 0.4);
+    background: rgba(182, 77, 121, 0.04);
+    color: var(--foreground);
+  }
+
+  :root:not(.dark) #skills > div > .grid > div {
+    border-color: var(--border);
+  }
+
+  :root:not(.dark) #skills .technology-pill {
+    border-color: rgba(55, 43, 61, 0.18);
+    color: var(--muted-foreground);
+  }
+
+  :root:not(.dark) .leadership-item {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  :root:not(.dark) .leadership-item:hover {
+    border-color: rgba(55, 43, 61, 0.24);
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(48, 36, 54, 0.08);
+  }
+
+  :root:not(.dark) .interest-tile {
+    border-color: var(--border);
+    background-color: rgba(255, 255, 255, 0.78);
+    background-image: none;
+  }
+
+  :root:not(.dark) .interest-tile:nth-child(3n + 1),
+  :root:not(.dark) .interest-tile:nth-child(3n + 2),
+  :root:not(.dark) .interest-tile:nth-child(3n) {
+    background-image: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

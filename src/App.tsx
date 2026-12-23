@@ -102,12 +102,11 @@ const experiences = [
     projectTitle: "Fault Injection & Dependency Agent",
     location: "New York, NY",
     period: "Jun - Aug 2026",
-    summary: "Built an AWS chaos-engineering pipeline and dependency-graph agent to automate resilience testing and accelerate root-cause analysis.",
+    summary: "Built an AWS chaos-engineering pipeline and dependency-graph agent to automate resilience testing, stress-test 10K+ requests per minute, and accelerate root-cause analysis.",
     metrics: [
       { value: "70%", label: "Less manual validation" },
       { value: "35×", label: "Faster root-cause analysis" },
       { value: "100+", label: "AWS resources mapped" },
-      { value: "10K+", label: "Requests tested per minute" },
     ],
     technologies: ["AWS", "AWS Lambda", "DNS", "EC2"],
   },
@@ -257,7 +256,7 @@ export default function App() {
 
   return (
     <div className="site-shell min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#111113]/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <nav aria-label="Main navigation" className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
           <a className="inline-flex items-center gap-2 font-heading text-lg font-semibold text-foreground" href="#top" aria-label="Anoushka, home">
             <Sparkles aria-hidden="true" className="h-4 w-4 text-primary" />
@@ -286,7 +285,7 @@ export default function App() {
           >
             {mobileMenuOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
           </button>
-          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-white/10 bg-[#111113] px-5 py-3 shadow-xl lg:hidden">
+          <div id="mobile-navigation" hidden={!mobileMenuOpen} className="absolute inset-x-0 top-full border-b border-border/60 bg-background/95 px-5 py-3 shadow-xl lg:hidden">
               <div className="grid grid-cols-2 gap-x-5 gap-y-1">
                 {navigation.map((item) => (
                   <a
@@ -356,57 +355,59 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" aria-labelledby="experience-heading" className="section-band section-tint">
+        <section id="experience" aria-labelledby="experience-heading" className="experience-section">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
-            <SectionHeading id="experience-heading" icon={Briefcase}>Experience</SectionHeading>
-            <ol className="relative ml-2 max-w-5xl border-l border-white/10">
+            <div className="experience-heading">
+              <SectionHeading id="experience-heading" icon={Briefcase}>Experience</SectionHeading>
+            </div>
+            <div className="experience-list max-w-5xl">
               {experiences.map((experience) => (
-                <li className="relative pb-7 pl-7 last:pb-0 md:pl-10" key={experience.company}>
-                  <span aria-hidden="true" className="absolute -left-[5px] top-6 h-2.5 w-2.5 rounded-full border-2 border-primary bg-background" />
-                  <article className="rounded-xl border border-white/[0.08] bg-[#1b1b1e]/90 px-4 py-4 sm:px-5 sm:py-5">
-                    <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-                      <div className="flex items-center gap-4">
-                        <img alt={`${experience.company} logo`} className="h-10 w-10 shrink-0 rounded-lg object-contain" src={experience.logo} />
-                        <div>
-                          <h3 className="font-heading text-xl font-semibold text-foreground">{experience.company}</h3>
-                          <p className="mt-0.5 text-sm font-medium text-primary">{experience.position}</p>
-                        </div>
+                <article className="experience-card" key={experience.company}>
+                  <header className="experience-company">
+                    <div className="experience-identity">
+                      <img alt={`${experience.company} logo`} className="experience-logo" src={experience.logo} />
+                      <div>
+                        <h3>{experience.company}</h3>
+                        <p className="experience-position">{experience.position}</p>
                       </div>
-                      <div className="flex flex-col gap-1 text-sm text-muted-foreground sm:items-end sm:text-right">
-                        <span className="inline-flex items-center gap-2">
-                          <CalendarDays aria-hidden="true" className="h-4 w-4 text-primary/80" />
-                          {experience.period}
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                          <MapPin aria-hidden="true" className="h-4 w-4 text-primary/80" />
-                          {experience.location}
-                        </span>
-                      </div>
-                    </header>
+                    </div>
+                    <div className="experience-meta">
+                      <p>
+                        <CalendarDays aria-hidden="true" />
+                        <span>{experience.period}</span>
+                      </p>
+                      <p>
+                        <MapPin aria-hidden="true" />
+                        <span>{experience.location}</span>
+                      </p>
+                    </div>
+                    <ul aria-label={`${experience.company} technologies`} className="experience-technologies">
+                      {experience.technologies.map((technology) => (
+                        <li className="technology-pill" key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                  </header>
 
-                    <div className="mt-4">
-                      <h4 className="font-heading text-lg font-semibold text-foreground">{experience.projectTitle}</h4>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{experience.summary}</p>
+                  <div className="experience-details">
+                    <div>
+                      <h4>{experience.projectTitle}</h4>
+                      <p className="experience-summary">{experience.summary}</p>
                     </div>
 
-                    <dl className="mt-4 flex flex-wrap items-stretch gap-3 sm:gap-x-6 sm:gap-y-3">
+                    <div className="experience-divider" />
+
+                    <dl className="experience-metrics">
                       {experience.metrics.map((metric) => (
-                        <div className="flex min-h-[4.5rem] w-[calc(50%-0.375rem)] max-w-36 flex-col justify-center rounded-lg bg-white/[0.055] px-3 py-2 sm:w-36" key={metric.label}>
-                          <dt className="font-heading text-2xl font-semibold leading-none text-primary">{metric.value}</dt>
-                          <dd className="mt-1.5 text-xs leading-snug text-muted-foreground">{metric.label}</dd>
+                        <div key={metric.label}>
+                          <dt>{metric.value}</dt>
+                          <dd>{metric.label}</dd>
                         </div>
                       ))}
                     </dl>
-
-                    <ul aria-label={`${experience.company} technologies`} className="mt-3 flex flex-wrap gap-1.5">
-                      {experience.technologies.map((technology) => (
-                        <li className="rounded-full border border-white/[0.1] bg-transparent px-2 py-0.5 text-[11px] leading-5 text-muted-foreground" key={technology}>{technology}</li>
-                      ))}
-                    </ul>
-                  </article>
-                </li>
+                  </div>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
@@ -496,13 +497,13 @@ export default function App() {
         <section id="education" aria-labelledby="education-heading" className="section-band section-tint">
           <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
             <SectionHeading id="education-heading" icon={GraduationCap}>Education</SectionHeading>
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#222225] via-[#1b1b1e] to-[#202023] p-6 shadow-[0_16px_42px_rgba(7,3,12,0.2)] md:p-8">
+            <div className="education-card rounded-2xl border border-white/10 bg-gradient-to-br from-[#222225] via-[#1b1b1e] to-[#202023] p-6 shadow-[0_16px_42px_rgba(7,3,12,0.2)] md:p-8">
               <p className="text-sm font-medium uppercase tracking-wide text-primary">North Carolina State University • Raleigh, NC</p>
               <h3 className="mt-4 font-heading text-2xl font-semibold text-foreground md:text-3xl">B.S. in Computer Science</h3>
               <p className="mt-1 text-base text-muted-foreground">Aug 2023 - May 2027</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">GPA 3.9 / 4.0</span>
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">Dean&apos;s List 2023 - 2026</span>
+                <span className="rounded-full border border-primary/40 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">GPA 3.9 / 4.0</span>
+                <span className="rounded-full border border-primary/40 bg-white/[0.04] px-3 py-1.5 text-sm text-[#e2dfe4]">Dean&apos;s List 2023 - 2026</span>
               </div>
             </div>
           </div>
@@ -517,7 +518,7 @@ export default function App() {
                   <h3 className="mb-3 text-sm font-medium text-muted-foreground">{group.label}</h3>
                   <ul className="flex flex-wrap gap-2">
                     {group.skills.map((skill) => (
-                      <li className="rounded-sm bg-white/[0.06] px-2.5 py-1.5 text-sm text-foreground/90" key={skill}>{skill}</li>
+                      <li className="technology-pill technology-pill--large" key={skill}>{skill}</li>
                     ))}
                   </ul>
                 </div>
@@ -538,9 +539,9 @@ export default function App() {
         <section id="leadership" aria-labelledby="leadership-heading" className="section-band section-tint">
           <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
             <SectionHeading id="leadership-heading" icon={GraduationCap}>Leadership & Involvement</SectionHeading>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               {extracurriculars.map((activity) => (
-                <article className="leadership-item rounded-md border border-white/[0.08] bg-white/[0.025] p-5 md:p-6" key={activity.title}>
+                <article className="leadership-item rounded-xl border border-white/[0.1] bg-[#1b1b1e] p-5 md:p-6" key={activity.title}>
                   <div className="mb-5 flex items-start justify-between gap-4">
                     <div>
                       <h3 className="font-heading text-lg font-semibold text-foreground">{activity.title}</h3>
